@@ -298,3 +298,29 @@ def test_loading_names_the_file_in_errors(tmp_path):
     f.write_text(json.dumps({"language": "en"}), encoding="utf-8")
     with pytest.raises(ValueError, match=r"broken\.json: this JSON holds no"):
         Transcript.load(f)
+
+
+def test_assemblyai_documented_response_uses_milliseconds_without_size_guessing():
+    data = {
+        "acoustic_model": "assemblyai_default",
+        "language_model": "assemblyai_default",
+        "audio_url": "https://example.invalid/fixture.wav",
+        "status": "completed",
+        "words": [
+            {"text": "Smoke", "start": 250, "end": 650},
+            {"text": "from", "start": 730, "end": 1022},
+            {"text": "hundreds", "start": 1076, "end": 1418},
+        ],
+    }
+    transcript = Transcript.from_data(data)
+    assert transcript.at("smoke from") == pytest.approx(0.25)
+    assert transcript.end("hundreds") == pytest.approx(1.418)
+    assert Transcript.from_data(data, unit="ms").at("from") == pytest.approx(0.73)
+    assert not any(word.estimated for word in transcript)
+
+
+def test_other_word_responses_keep_the_explicit_unit_guard():
+    rows = [{"word": "fixture", "start": 100, "end": 400}]
+    for extra in [{}, {"id": "fixture", "status": "completed"}, {"audio_url": "fixture"}]:
+        with pytest.raises(ValueError, match="milliseconds"):
+            Transcript.from_data({"words": rows, **extra})

@@ -7,6 +7,7 @@ have already parsed.
 |---|---|---|
 | faster-whisper | the segments of `model.transcribe(..., word_timestamps=True)`, passed to `Transcript.from_segments(segments)` | real recordings, saved as JSON |
 | openai-whisper, stable-ts | `segments` with `words` | the documented shape |
+| AssemblyAI | words with acoustic_model, language_model, audio_url and status; milliseconds | three-word excerpt from the official transcript response |
 | WhisperX | `segments` with `words`, or `word_segments` | the documented shape |
 | OpenAI speech-to-text API | `words`, from `verbose_json` with word timestamps | the documented shape |
 | ElevenLabs text to speech | `characters` with start and end times, also inside `alignment` | the documented shape |
@@ -27,6 +28,8 @@ from the tool itself. If your file is not read correctly, please
 These words have `estimated=True`, and so does any span that contains one. `spokencue find` marks them.
 
 ## Milliseconds
+
+Recognized AssemblyAI responses use milliseconds automatically, based on provider-specific fields. Other formats still require an explicit unit.
 
 Some services give times in milliseconds. spokencue refuses such a file instead of placing everything a
 thousand times too late. Pass `unit="ms"`, or `--unit ms` to `spokencue convert`, which writes a file

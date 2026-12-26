@@ -206,7 +206,10 @@ class Transcript:
         """Build a transcript from parsed JSON. See docs/formats.md for the accepted shapes."""
         if unit not in ("s", "ms"):
             raise ValueError("unit must be 's' or 'ms'")
-        words = _from_data(data, 0.001 if unit == "ms" else 1.0)
+        assembly = isinstance(data, Mapping) and all(
+            key in data for key in ("acoustic_model", "language_model", "audio_url", "status")
+        )
+        words = _from_data(data, 0.001 if unit == "ms" or assembly else 1.0)
         if not words:
             raise ValueError("no timed words found (was word-level timing switched on?)")
         # A spoken word lasts a fraction of a second. Far longer means milliseconds.
