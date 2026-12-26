@@ -1,0 +1,25 @@
+name: Something is wrong
+description: A wrong time, a crash, or a mix that sounds off
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: The smallest example that shows it
+      description: A few words of the transcript and the plan or code are usually enough. Leave out anything private.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Output of "spokencue --version" and "python --version", and your operating system
+    validations:
+      required: true

@@ -1,0 +1,15 @@
+{"words": [
+  {"word": "A", "start": 0.3, "end": 0.42},
+  {"word": "phone", "start": 0.42, "end": 0.86},
+  {"word": "with", "start": 0.86, "end": 1.08},
+  {"word": "no", "start": 1.08, "end": 1.36},
+  {"word": "bars", "start": 1.36, "end": 1.84},
+  {"word": "and", "start": 1.98, "end": 2.2},
+  {"word": "no", "start": 2.2, "end": 2.46},
+  {"word": "signal", "start": 2.46, "end": 3.02},
+  {"word": "can", "start": 3.2, "end": 3.42},
+  {"word": "still", "start": 3.42, "end": 3.8},
+  {"word": "reach", "start": 3.8, "end": 4.2},
+  {"word": "a", "start": 4.2, "end": 4.32},
+  {"word": "satellite.", "start": 4.32, "end": 5.08}
+]}

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-label="The same three cues land on their words in two recordings of a sentence" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>The same three cues land on their words in two recordings of a sentence</title>
+<path d="M223.9 104C223.9 147.0 412.4 147.0 412.4 190" fill="none" stroke="#338ced" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+<path d="M436.7 104C436.7 147.0 655.6 147.0 655.6 190" fill="none" stroke="#338ced" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+<path d="M512.7 104C512.7 147.0 734.6 147.0 734.6 190" fill="none" stroke="#338ced" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+<text x="64" y="93" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">Take 1</text>
+<rect x="109.4" y="76" width="16.2" height="24" rx="4" fill="#30353c"/>
+<text x="117.5" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">A</text>
+<rect x="127.6" y="76" width="61.9" height="24" rx="4" fill="#30353c"/>
+<text x="158.55" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">phone</text>
+<rect x="191.5" y="76" width="31.4" height="24" rx="4" fill="#30353c"/>
+<text x="207.2" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">with</text>
+<rect x="224.9" y="76" width="34.5" height="24" rx="4" fill="#30353c"/>
+<text x="242.14999999999998" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">no</text>
+<rect x="261.4" y="76" width="77.0" height="24" rx="4" fill="#30353c"/>
+<text x="299.9" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">signal</text>
+<rect x="352.6" y="76" width="31.4" height="24" rx="4" fill="#30353c"/>
+<text x="368.3" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">can</text>
+<rect x="386.0" y="76" width="49.7" height="24" rx="4" fill="#30353c"/>
+<text x="410.85" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">still</text>
+<rect x="437.7" y="76" width="55.8" height="24" rx="4" fill="#30353c"/>
+<text x="465.6" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">reach</text>
+<rect x="495.5" y="76" width="16.2" height="24" rx="4" fill="#30353c"/>
+<text x="503.6" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">a</text>
+<rect x="513.7" y="76" width="104.4" height="24" rx="4" fill="#30353c"/>
+<text x="565.9000000000001" y="92.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">satellite</text>
+<path d="M223.9 64V104" stroke="#338ced" stroke-width="2" stroke-linecap="round"/><circle cx="223.9" cy="62" r="5" fill="#338ced"/>
+<text x="233.9" y="66" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">bars drop</text>
+<path d="M436.7 64V104" stroke="#338ced" stroke-width="2" stroke-linecap="round"/><circle cx="436.7" cy="62" r="5" fill="#338ced"/>
+<text x="446.7" y="66" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">beam</text>
+<path d="M512.7 64V104" stroke="#338ced" stroke-width="2" stroke-linecap="round"/><circle cx="512.7" cy="62" r="5" fill="#338ced"/>
+<text x="522.7" y="66" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">satellite</text>
+<text x="64" y="241" font-size="13" fill="#efefef" text-anchor="end" font-weight="600">Take 2</text>
+<rect x="124.6" y="224" width="16.2" height="24" rx="4" fill="#30353c"/>
+<text x="132.7" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">A</text>
+<rect x="142.8" y="224" width="64.9" height="24" rx="4" fill="#30353c"/>
+<text x="175.25" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">phone</text>
+<rect x="209.7" y="224" width="31.5" height="24" rx="4" fill="#30353c"/>
+<text x="225.45" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">with</text>
+<rect x="243.2" y="224" width="40.5" height="24" rx="4" fill="#30353c"/>
+<text x="263.45" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">no</text>
+<rect x="285.7" y="224" width="71.0" height="24" rx="4" fill="#30353c"/>
+<text x="321.2" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">bars</text>
+<rect x="380.0" y="224" width="31.4" height="24" rx="4" fill="#30353c"/>
+<text x="395.7" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">and</text>
+<rect x="413.4" y="224" width="37.5" height="24" rx="4" fill="#30353c"/>
+<text x="432.15" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">no</text>
+<rect x="452.9" y="224" width="83.1" height="24" rx="4" fill="#30353c"/>
+<text x="494.45" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">signal</text>
+<rect x="565.4" y="224" width="31.4" height="24" rx="4" fill="#30353c"/>
+<text x="581.0999999999999" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">can</text>
+<rect x="598.8" y="224" width="55.8" height="24" rx="4" fill="#30353c"/>
+<text x="626.7" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">still</text>
+<rect x="656.6" y="224" width="58.8" height="24" rx="4" fill="#30353c"/>
+<text x="686.0" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">reach</text>
+<rect x="717.4" y="224" width="16.2" height="24" rx="4" fill="#30353c"/>
+<text x="725.5" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">a</text>
+<rect x="735.6" y="224" width="113.6" height="24" rx="4" fill="#30353c"/>
+<text x="792.4000000000001" y="240.5" font-size="12" fill="#efefef" text-anchor="middle" font-weight="400">satellite</text>
+<path d="M412.4 212V252" stroke="#338ced" stroke-width="2" stroke-linecap="round"/><circle cx="412.4" cy="210" r="5" fill="#338ced"/>
+<text x="422.4" y="214" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">bars drop</text>
+<text x="412.4" y="268" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">+1.24 s</text>
+<path d="M655.6 212V252" stroke="#338ced" stroke-width="2" stroke-linecap="round"/><circle cx="655.6" cy="210" r="5" fill="#338ced"/>
+<text x="665.6" y="214" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">beam</text>
+<text x="655.6" y="268" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">+1.44 s</text>
+<path d="M734.6 212V252" stroke="#338ced" stroke-width="2" stroke-linecap="round"/><circle cx="734.6" cy="210" r="5" fill="#338ced"/>
+<text x="744.6" y="214" font-size="13" fill="#efefef" text-anchor="start" font-weight="400">satellite</text>
+<text x="734.6" y="268" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">+1.46 s</text>
+<path d="M78 306H883.6" stroke="#474747"/>
+<path d="M78 306v5" stroke="#474747"/>
+<text x="78" y="326" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">0 s</text>
+<path d="M230 306v5" stroke="#474747"/>
+<text x="230" y="326" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">1 s</text>
+<path d="M382 306v5" stroke="#474747"/>
+<text x="382" y="326" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">2 s</text>
+<path d="M534 306v5" stroke="#474747"/>
+<text x="534" y="326" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">3 s</text>
+<path d="M686 306v5" stroke="#474747"/>
+<text x="686" y="326" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">4 s</text>
+<path d="M838 306v5" stroke="#474747"/>
+<text x="838" y="326" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">5 s</text>
+</svg>

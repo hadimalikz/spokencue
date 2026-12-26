@@ -1,0 +1,24 @@
+name: Read another transcript format
+description: Your speech tool's file is not read, or not read correctly
+labels: [transcript format]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: The first few words of a real file
+      description: Please check that it holds nothing private.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to add it yourself?
+      options:
+        - label: Yes, I can open a pull request

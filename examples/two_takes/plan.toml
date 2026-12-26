@@ -1,0 +1,19 @@
+transcript = "take1.json"
+voice = "take1.wav"
+sounds = "sounds"
+fps = 30
+
+[[cue]]
+at = "no signal"
+name = "bars drop"
+sound = "pop"
+
+[[cue]]
+at = "reach"
+name = "beam"
+sound = "whoosh"
+gain = -4
+
+[[cue]]
+at = "satellite"
+sound = "ding"

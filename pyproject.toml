@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spokencue"
+dynamic = ["version"]
+description = "Time animation, sound effects and edits to spoken words instead of timestamps."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "hadimalikz" }]
+keywords = ["voiceover", "whisper", "animation", "video", "sound-effects", "timing", "captions"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Mixers",
+    "Topic :: Multimedia :: Video",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+audio = ["numpy>=1.24"]
+dev = ["numpy>=1.24", "pillow>=10", "pytest>=7", "ruff>=0.6", "mypy>=1.10"]
+
+[project.urls]
+Homepage = "https://github.com/hadimalikz/spokencue"
+Issues = "https://github.com/hadimalikz/spokencue/issues"
+Changelog = "https://github.com/hadimalikz/spokencue/blob/main/CHANGELOG.md"
+
+[project.scripts]
+spokencue = "spokencue.cli:main"
+
+[tool.hatch.version]
+path = "src/spokencue/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "docs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PTH"]
+ignore = [
+    "B905",   # zip() of keys with the next keys is uneven on purpose
+    "RUF001", # tests hold text in several scripts
+]
+
+[tool.mypy]
+strict = true
+files = ["src"]
