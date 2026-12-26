@@ -7,6 +7,7 @@ have already parsed.
 |---|---|---|
 | faster-whisper | the segments of `model.transcribe(..., word_timestamps=True)`, passed to `Transcript.from_segments(segments)` | real recordings, saved as JSON |
 | openai-whisper, stable-ts | `segments` with `words` | the documented shape |
+| Deepgram | first channel, first alternative, word timestamps in seconds; prefer punctuated_word | two-word excerpt from the official response, plus synthetic shapes |
 | WhisperX | `segments` with `words`, or `word_segments` | the documented shape |
 | OpenAI speech-to-text API | `words`, from `verbose_json` with word timestamps | the documented shape |
 | ElevenLabs text to speech | `characters` with start and end times, also inside `alignment` | the documented shape |
