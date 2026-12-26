@@ -441,17 +441,43 @@ def _seconds(stamp: str) -> float:
     return total
 
 
+_WORD_TIME = re.compile(r"<((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})>")
+
+
+def _subtitle_words(text: str, start: float, end: float) -> list[Word]:
+    tags = list(_WORD_TIME.finditer(text))
+    if not tags:
+        return _spread(_MARKUP.sub("", text).split(), start, end)
+    out: list[Word] = []
+    offset = 0
+    for tag in tags:
+        until = _seconds(tag[1])
+        if not start <= until <= end:
+            raise ValueError("WebVTT word times must be ordered and inside the cue")
+        words = _MARKUP.sub("", text[offset : tag.start()]).split()
+        if len(words) == 1:
+            out.append(Word(words[0], start, until))
+        elif words:
+            out += _spread(words, start, until)
+        start, offset = until, tag.end()
+    words = _MARKUP.sub("", text[offset:]).split()
+    if len(words) == 1:
+        out.append(Word(words[0], start, end))
+    elif words:
+        out += _spread(words, start, end)
+    return out
+
+
 def _from_subtitles(text: str) -> list[Word]:
-    """SubRip and WebVTT. They only time whole lines, so word times are estimates."""
+    """SubRip and WebVTT, preserving inline word times where available."""
     out: list[Word] = []
     for block in re.split(r"\n\s*\n", text.replace("\r\n", "\n")):
         lines = block.split("\n")
         for i, line in enumerate(lines):
             m = _CUE_TIMES.search(line)
             if m:
-                spoken = _MARKUP.sub("", " ".join(lines[i + 1 :])).split()
-                if spoken:
-                    out += _spread(spoken, _seconds(m[1]), _seconds(m[2]))
+                spoken = " ".join(lines[i + 1 :])
+                out += _subtitle_words(spoken, _seconds(m[1]), _seconds(m[2]))
                 break
     if not out:
         raise ValueError("no subtitle lines found")

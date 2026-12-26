@@ -22,7 +22,7 @@ from the tool itself. If your file is not read correctly, please
 
 - **Words without times.** WhisperX gives numbers such as "2026" no time. They are fitted between their
   neighbours, by length.
-- **Subtitles, and segments without words.** Each line's time is shared between its words, by length.
+- **Subtitles, and segments without words.** Each line's time is shared between its words, by length. WebVTT inline timestamp tags delimit smaller spans: one word in a tagged span keeps an exact time; several words still share an estimated time. Cues without inline tags keep their existing estimates.
 
 These words have `estimated=True`, and so does any span that contains one. `spokencue find` marks them.
 
