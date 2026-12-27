@@ -321,20 +321,28 @@ class Transcript:
         match = difflib.SequenceMatcher(autojunk=False)
         match.set_seq2(query)
         scored: list[tuple[float, int, int]] = []  # ratio, first word, word count
+        best = 0.6
+        lengths = [0]
+        for token in tokens:
+            lengths.append(lengths[-1] + len(token))
         for n in range(max(1, size - 1), size + 2):
             for i in range(len(tokens) - n + 1):
-                candidate = "".join(tokens[i : i + n])
-                if abs(len(candidate) - len(query)) > len(query) // 2 + 2:
+                if abs(lengths[i + n] - lengths[i] - len(query)) > len(query) // 2 + 2:
                     continue
+                candidate = "".join(tokens[i : i + n])
+                # Only stretches within 0.05 of the final best are named, and
+                # the best can only rise, so anything below the best seen so
+                # far minus 0.05 can already be skipped.
+                floor = max(0.6, best - 0.05)
                 match.set_seq1(candidate)
-                if match.real_quick_ratio() <= 0.6 or match.quick_ratio() <= 0.6:
+                if match.real_quick_ratio() < floor or match.quick_ratio() < floor:
                     continue
                 ratio = match.ratio()
-                if ratio > 0.6:
+                if ratio > 0.6 and ratio >= best - 0.05:
                     scored.append((ratio, i, n))
+                    best = max(best, ratio)
         if not scored:
             return None, []
-        best = max(ratio for ratio, _, _ in scored)
         # Nearly as good as the best: within a twentieth of its ratio.
         near = [entry for entry in scored if entry[0] >= best - 0.05]
         near.sort(key=lambda entry: (-entry[0], entry[1], entry[2]))
