@@ -6,6 +6,8 @@ names; this file will say so.
 ## Unreleased
 
 - Read Deepgram transcripts ([#7](https://github.com/hadimalikz/spokencue/pull/7), by kasapdev).
+- When a phrase is not found, the error names up to three close ones instead of one
+  ([#6](https://github.com/hadimalikz/spokencue/pull/6), by gravion-ux).
 
 ## 0.1.0
 
