@@ -298,3 +298,41 @@ def test_loading_names_the_file_in_errors(tmp_path):
     f.write_text(json.dumps({"language": "en"}), encoding="utf-8")
     with pytest.raises(ValueError, match=r"broken\.json: this JSON holds no"):
         Transcript.load(f)
+
+
+def test_webvtt_inline_times_preserve_single_words(tmp_path):
+    file = tmp_path / "fixture.vtt"
+    file.write_text(
+        "WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nHello <00:00:02.500><c>world</c>\n",
+        encoding="utf-8",
+    )
+    transcript = Transcript.load(file)
+    assert [(word.text, word.start, word.end, word.estimated) for word in transcript] == [
+        ("Hello", 1.0, 2.5, False),
+        ("world", 2.5, 3.0, False),
+    ]
+    assert transcript.at("world") == 2.5
+
+
+def test_webvtt_shared_and_untagged_words_stay_estimated(tmp_path):
+    file = tmp_path / "fixture.vtt"
+    file.write_text(
+        "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nHi <00:00:02.000>big wide world\n\n"
+        "00:00:05.000 --> 00:00:07.000\nNo tags\n",
+        encoding="utf-8",
+    )
+    transcript = Transcript.load(file)
+    assert transcript.words[0] == Word("Hi", 1, 2, False)
+    assert all(word.estimated for word in transcript.words[1:])
+    assert transcript.words[1].start == 2
+    assert transcript.words[3].end == 4
+
+
+def test_webvtt_out_of_order_times_are_rejected(tmp_path):
+    file = tmp_path / "fixture.vtt"
+    file.write_text(
+        "WEBVTT\n\n00:00:01.000 --> 00:00:03.000\na <00:00:02.000>b <00:00:01.500>c\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="ordered"):
+        Transcript.load(file)
