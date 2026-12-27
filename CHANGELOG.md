@@ -3,6 +3,10 @@
 This project follows [semantic versioning](https://semver.org). Before 1.0, a new minor version may change
 names; this file will say so.
 
+## Unreleased
+
+- Read Deepgram transcripts ([#7](https://github.com/hadimalikz/spokencue/pull/7), by kasapdev).
+
 ## 0.1.0
 
 First release.
