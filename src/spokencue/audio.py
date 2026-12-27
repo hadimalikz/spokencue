@@ -13,6 +13,7 @@ import subprocess
 from dataclasses import dataclass
 from os import PathLike
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
@@ -215,7 +216,7 @@ def speech_level(voice: Audio, fps: float = 30, rate: int = RATE) -> NDArray[np.
 
 
 # ---------------------------------------------------------------- loudness (ITU-R BS.1770-4)
-def _weighting(freqs: NDArray[np.floating], rate: int) -> NDArray[np.complex128]:
+def _weighting(freqs: NDArray[np.floating[Any]], rate: int) -> NDArray[np.complex128]:
     """Response of the standard's two filters: a high shelf, then a high pass."""
     z = np.exp(-2j * np.pi * freqs / rate)
     k = math.tan(math.pi * 1681.974450955533 / rate)
