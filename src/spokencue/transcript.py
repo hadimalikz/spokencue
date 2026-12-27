@@ -295,36 +295,69 @@ class Transcript:
         if seen:
             times = "once" if seen == 1 else f"{seen} times"
             return PhraseNotFound(phrase, f"{phrase!r} is only said {times} {where}, not {nth}")
-        close = self._closest(phrase, rest)
+        suggestion, close = self._closest(phrase, rest)
         if close:
-            hint = f'closest: "{close[0]}" at {close[1]:.2f}s'
+            hint = "closest: " + ", ".join(f'"{text}" at {start:.2f}s' for text, start in close)
         elif rest:
             hint = "next words: " + " ".join(w.text.strip() for w in rest[:10])
         else:
             hint = "nothing is said there"
         message = f"{phrase!r} is not said {where} ({hint})"
-        return PhraseNotFound(phrase, message, close[0] if close else None)
+        return PhraseNotFound(phrase, message, suggestion)
 
-    def _closest(self, phrase: str, words: list[Word]) -> tuple[str, float] | None:
+    def _closest(
+        self, phrase: str, words: list[Word]
+    ) -> tuple[str | None, list[tuple[str, float]]]:
+        """Up to three stretches nearly as close as the best one, in spoken order.
+
+        Also returns the best stretch on its own, for ``suggestion``: the
+        list itself is in spoken order, so its first entry need not be the
+        best. Stretches that overlap are the same place, so only the best
+        of them is kept.
+        """
         query = "".join(self._tokens(phrase))
         size = len(self._tokens(phrase))
         tokens = [normalize(w.text) for w in words]
         match = difflib.SequenceMatcher(autojunk=False)
         match.set_seq2(query)
-        best, found = 0.6, None
+        scored: list[tuple[float, int, int]] = []  # ratio, first word, word count
+        best = 0.6
+        lengths = [0]
+        for token in tokens:
+            lengths.append(lengths[-1] + len(token))
         for n in range(max(1, size - 1), size + 2):
             for i in range(len(tokens) - n + 1):
-                candidate = "".join(tokens[i : i + n])
-                if abs(len(candidate) - len(query)) > len(query) // 2 + 2:
+                if abs(lengths[i + n] - lengths[i] - len(query)) > len(query) // 2 + 2:
                     continue
+                candidate = "".join(tokens[i : i + n])
+                # Only stretches within 0.05 of the final best are named, and
+                # the best can only rise, so anything below the best seen so
+                # far minus 0.05 can already be skipped.
+                floor = max(0.6, best - 0.05)
                 match.set_seq1(candidate)
-                if match.real_quick_ratio() <= best or match.quick_ratio() <= best:
+                if match.real_quick_ratio() < floor or match.quick_ratio() < floor:
                     continue
                 ratio = match.ratio()
-                if ratio > best:
-                    best = ratio
-                    found = " ".join(w.text.strip() for w in words[i : i + n]), words[i].start
-        return found
+                if ratio > 0.6 and ratio >= best - 0.05:
+                    scored.append((ratio, i, n))
+                    best = max(best, ratio)
+        if not scored:
+            return None, []
+        # Nearly as good as the best: within a twentieth of its ratio.
+        near = [entry for entry in scored if entry[0] >= best - 0.05]
+        near.sort(key=lambda entry: (-entry[0], entry[1], entry[2]))
+        kept: list[tuple[float, int, int]] = []
+        for ratio, i, n in near:
+            if any(i < kept_i + kept_n and kept_i < i + n for _, kept_i, kept_n in kept):
+                continue
+            kept.append((ratio, i, n))
+            if len(kept) == 3:
+                break
+        best_text = " ".join(w.text.strip() for w in words[kept[0][1] : kept[0][1] + kept[0][2]])
+        kept.sort(key=lambda entry: entry[1])
+        return best_text, [
+            (" ".join(w.text.strip() for w in words[i : i + n]), words[i].start) for _, i, n in kept
+        ]
 
 
 # ---------------------------------------------------------------------- reading other tools

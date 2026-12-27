@@ -127,6 +127,35 @@ def test_error_names_the_closest_phrase():
     assert '"the other end." at 4.00s' in str(e.value)
 
 
+def test_error_names_every_equally_close_phrase():
+    with pytest.raises(PhraseNotFound) as e:
+        say("the red tower and the bed tower").at("the led tower")
+    message = str(e.value)
+    assert '"the red tower" at 0.00s' in message
+    assert '"the bed tower" at 2.00s' in message
+    # Overlapping stretches of the same place are not named again.
+    assert message.count('tower" at') == 2
+    assert e.value.suggestion == "the red tower"
+
+
+def test_suggestion_stays_the_best_when_a_later_phrase_is_closer():
+    with pytest.raises(PhraseNotFound) as e:
+        say("the red towers and the bed tower").at("the led tower")
+    message = str(e.value)
+    # Named in spoken order, but the suggestion is the closest one.
+    assert message.index("the red towers") < message.index("the bed tower")
+    assert e.value.suggestion == "the bed tower"
+
+
+def test_error_names_at_most_three_close_phrases():
+    text = "the red tower the bed tower the fed tower the wed tower"
+    with pytest.raises(PhraseNotFound) as e:
+        say(text).at("the led tower")
+    message = str(e.value)
+    assert message.count('tower" at') == 3
+    assert "the wed tower" not in message
+
+
 def test_errors_survive_the_trip_out_of_a_worker_process():
     with pytest.raises(PhraseNotFound) as e:
         say(STORY).at("the other hand")
