@@ -330,6 +330,27 @@ class Transcript:
 # ---------------------------------------------------------------------- reading other tools
 def _from_data(data: Any, scale: float) -> list[Word]:
     if isinstance(data, Mapping):
+        results = data.get("results")
+        if isinstance(results, Mapping) and "channels" in results:
+            channels = results["channels"]
+            if not isinstance(channels, list) or not channels:
+                raise ValueError("Deepgram response has no channels")
+            if not isinstance(channels[0], Mapping):
+                raise ValueError("Deepgram first channel must be an object")
+            alternatives = channels[0].get("alternatives", [])
+            if (
+                not isinstance(alternatives, list)
+                or not alternatives
+                or not isinstance(alternatives[0], Mapping)
+            ):
+                raise ValueError("Deepgram first channel has no alternatives")
+            rows = alternatives[0].get("words", [])
+            if not isinstance(rows, list) or any(not isinstance(row, Mapping) for row in rows):
+                raise ValueError("Deepgram first alternative must contain a word list")
+            return _timed(
+                [{**row, "word": row.get("punctuated_word") or row.get("word")} for row in rows],
+                scale,
+            )
         if data.get("words"):
             return _timed(data["words"], scale)
         if data.get("segments"):

@@ -169,6 +169,7 @@ WORDS = [("Hello", 0.1, 0.4), ("big", 0.5, 0.7), ("world.", 0.8, 1.2)]
 ROWS = [{"word": f" {w}", "start": a, "end": b, "probability": 0.9} for w, a, b in WORDS]
 
 SHAPES = {
+    "deepgram": {"results": {"channels": [{"alternatives": [{"words": ROWS}]}]}},
     "whisper": {"text": "Hello", "segments": [{"start": 0, "end": 2, "words": ROWS}]},
     "whisper_two_segments": {"segments": [{"words": ROWS[:1]}, {"words": ROWS[1:]}]},
     "openai_api": {"text": "Hello", "words": ROWS},
@@ -298,3 +299,58 @@ def test_loading_names_the_file_in_errors(tmp_path):
     f.write_text(json.dumps({"language": "en"}), encoding="utf-8")
     with pytest.raises(ValueError, match=r"broken\.json: this JSON holds no"):
         Transcript.load(f)
+
+
+def test_deepgram_documented_response_preserves_punctuation_and_first_alternative():
+    data = {
+        "results": {
+            "channels": [
+                {
+                    "alternatives": [
+                        {
+                            "words": [
+                                {
+                                    "word": "yeah",
+                                    "punctuated_word": "Yeah.",
+                                    "start": 0.08,
+                                    "end": 0.32,
+                                },
+                                {
+                                    "word": "as",
+                                    "punctuated_word": "As",
+                                    "start": 0.32,
+                                    "end": 0.79999995,
+                                },
+                            ]
+                        },
+                        {"words": [{"word": "ignored", "start": 1, "end": 2}]},
+                    ]
+                },
+                {"alternatives": [{"words": [{"word": "also ignored", "start": 3, "end": 4}]}]},
+            ]
+        }
+    }
+    transcript = Transcript.from_data(data)
+    assert [word.text for word in transcript] == ["Yeah.", "As"]
+    assert transcript.at("yeah as") == pytest.approx(0.08)
+    assert not any(word.estimated for word in transcript)
+
+
+@pytest.mark.parametrize("channels", [[], [{"alternatives": []}]])
+def test_empty_deepgram_response_has_a_clear_error(channels):
+    with pytest.raises(ValueError, match="Deepgram"):
+        Transcript.from_data({"results": {"channels": channels}})
+
+
+@pytest.mark.parametrize(
+    "channels",
+    [
+        ["invalid"],
+        [{"alternatives": ["invalid"]}],
+        [{"alternatives": [{"words": None}]}],
+        [{"alternatives": [{"words": ["invalid"]}]}],
+    ],
+)
+def test_malformed_deepgram_shapes_have_clear_errors(channels):
+    with pytest.raises(ValueError, match="Deepgram"):
+        Transcript.from_data({"results": {"channels": channels}})
